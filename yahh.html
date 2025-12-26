@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Error!</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff4d6d;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        #container {
+            border: 2px solid #ff4d6d;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            background: rgba(20, 0, 0, 0.9);
+            max-width: 80%;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 20px; }
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .hidden { display: none; }
+        .heart { font-size: 50px; color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="step1">
+            <h1>[!] CRITICAL_ERROR_LOG</h1>
+            <p>Sistem mendeteksi adanya gangguan pada detak jantung pengirim pesan ini.</p>
+            <p>Penyebab: <b>Terlalu sering memikirkanmu.</b></p>
+            <button class="btn" onclick="nextStep()">Perbaiki Sekarang?</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <div class="heart">❤️</div>
+            <h1 id="pesan"></h1>
+            <p id="sub-pesan"></p>
+            <button class="btn" onclick="kirimWhatsApp()">Balas di WhatsApp</button>
+        </div>
+    </div>
+
+    <audio id="lagu" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function nextStep() {
+            // Putar Musik
+            document.getElementById('lagu').play();
+
+            // Pindah Tampilan
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+
+            // Efek Ketik Animasi
+            let i = 0;
+            let teks = "Maaf, sistem tidak bisa diperbaiki...";
+            let i2 = 0;
+            let teks2 = "Karena satu-satunya obatnya cuma kamu. Jadi, jangan hilang ya? ✨";
+            
+            function ketik() {
+                if (i < teks.length) {
+                    document.getElementById("pesan").innerHTML += teks.charAt(i);
+                    i++;
+                    setTimeout(ketik, 50);
+                } else if (i2 < teks2.length) {
+                    document.getElementById("sub-pesan").innerHTML += teks2.charAt(i2);
+                    i2++;
+                    setTimeout(ketik, 50);
+                }
+            }
+            ketik();
+        }
+
+        function kirimWhatsApp() {
+            const pesanWa = encodeURIComponent("Hahaha dasar gombal! Iya, aku nggak hilang kok. ❤️");
+            window.location.href = `https://wa.me/NOMOR_HP_KAMU?text=${pesanWa}`;
+        }
+    </script>
+</body>
+</html>

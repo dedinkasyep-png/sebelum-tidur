@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Night ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&family=Sacramento&display=swap');
+
+        body {
+            margin: 0; padding: 0; 
+            background: #050b16; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; color: white; font-family: 'Quicksand', sans-serif;
+            transition: background 2s;
+        }
+
+        .container { text-align: center; padding: 20px; }
+
+        /* Animasi Bulan */
+        .moon {
+            font-size: 80px; 
+            filter: drop-shadow(0 0 20px #f6e0b5);
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        .moon:hover { transform: scale(1.1); }
+
+        h1 { font-family: 'Sacramento', cursive; font-size: 3rem; margin: 10px 0; color: #f6e0b5; }
+        p { font-size: 18px; opacity: 0.8; line-height: 1.6; }
+
+        /* Tombol Saklar */
+        .switch-btn {
+            background: none; border: 2px solid #f6e0b5; color: #f6e0b5;
+            padding: 10px 20px; border-radius: 25px; cursor: pointer;
+            font-family: 'Quicksand'; font-weight: bold; margin-top: 30px;
+        }
+
+        .hidden { display: none; }
+
+        /* Efek Bintang Bergerak */
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <div class="container" id="init">
+        <div class="moon">🌙</div>
+        <h1>Sudah malam ya?</h1>
+        <p>Sebelum kamu tidur, aku punya sesuatu...</p>
+        <button class="switch-btn" onclick="startNight()">Klik untuk Matikan Lampu</button>
+    </div>
+
+    <div class="container hidden" id="message">
+        <div class="moon">😴</div>
+        <h1 id="greeting"></h1>
+        <p id="text"></p>
+        <p style="font-size: 14px; margin-top: 50px; font-style: italic;">Istirahat yang nyenyak ya, sampai jumpa di mimpi.</p>
+    </div>
+
+    <audio id="sleepMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Buat bintang acak di background
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        function startNight() {
+            // Putar musik pelan
+            const audio = document.getElementById('sleepMusic');
+            audio.volume = 0.4;
+            audio.play();
+
+            // Ganti tampilan
+            document.getElementById('init').classList.add('hidden');
+            document.getElementById('message').classList.remove('hidden');
+            document.body.style.background = "#02050a";
+
+            typeWriter("Selamat Tidur...", "greeting", 100, () => {
+                typeWriter("Hari ini mungkin melelahkan, tapi kamu hebat sudah melaluinya. Sekarang, simpan dulu HP-nya, tutup matanya, dan biarkan semua beban hari ini hilang sebentar saja. Good night, cantik. ✨", "text", 50);
+            });
+        }
+
+        function typeWriter(text, elementId, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            typing();
+        }
+    </script>
+</body>
+</html>

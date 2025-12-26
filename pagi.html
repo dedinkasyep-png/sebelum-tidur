@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm Pagi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@400&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(to top, #ffcc00, #ffecb3); /* Gradien pagi */
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+
+        .container { text-align: center; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        .alarm-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem; color: #ff6600;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(255,102,0,0.3);
+        }
+
+        h1 { color: #ff6600; font-size: 1.8rem; margin-top: 20px; }
+        p { font-size: 1rem; line-height: 1.6; max-width: 300px; margin: 0 auto; }
+
+        .btn-dismiss {
+            margin-top: 30px; padding: 12px 30px;
+            background: #ff6600; color: white; border: none;
+            border-radius: 50px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,102,0,0.3);
+            transition: 0.3s;
+        }
+        .btn-dismiss:hover { background: #e65c00; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="alarm-screen">
+        <div class="alarm-display" id="clock">00:00:00</div>
+        <p>Alarm ini di-set untuk hal paling penting di pagi hari.</p>
+        <button class="btn-dismiss" onclick="dismissAlarm()">Matikan Alarm</button>
+    </div>
+
+    <div class="container hidden" id="message-screen">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Zsd24zbm54OW50ZHZnaHdjNGpsNHB2N3Fwd3Foc3o4cm94c251ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MZXk7QvS62QoQ/giphy.gif" alt="Good Morning Gif" style="width: 150px; border-radius: 10px; margin-bottom: 20px;">
+        <h1>"Alarm" Spesialku Berbunyi!</h1>
+        <p id="gombal-text"></p>
+        <button class="btn-dismiss" onclick="sendReply()">Balas Pesan Ini</button>
+    </div>
+
+    <audio id="alarmSound">
+        <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let alarmInterval;
+
+        // Fungsi untuk mengupdate jam
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Mulai jam saat halaman dimuat
+        window.onload = function() {
+            updateClock();
+            alarmInterval = setInterval(updateClock, 1000); // Update setiap 1 detik
+        };
+
+        function dismissAlarm() {
+            clearInterval(alarmInterval); // Hentikan update jam
+            document.getElementById('alarmSound').play(); // Putar suara alarm
+            
+            document.getElementById('alarm-screen').classList.add('hidden');
+            document.getElementById('message-screen').classList.remove('hidden');
+
+            const gombalan = "Alarmku berbunyi terus... ternyata alarm buat ngingetin aku kalau kamu sudah bangun. Soalnya, dunia jadi lebih cerah pas liat senyum kamu. Selamat pagi, kesayanganku! ✨";
+            
+            typeWriter(gombalan, "gombal-text", 50);
+        }
+
+        function typeWriter(text, elementId, speed) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                }
+            }
+            typing();
+        }
+
+        function sendReply() {
+            const replyMsg = encodeURIComponent("Hahaha, ada-ada aja alarmnya! Selamat pagi juga, sayang! ❤️");
+            window.location.href = `https://wa.me/6282215342791?text=${replyMsg}`; // Ganti dengan nomor HP Anda
+        }
+    </script>
+</body>
+</html>

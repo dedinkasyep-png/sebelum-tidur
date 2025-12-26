@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Morning! ☀️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            background: #fff9e6; /* Warna kuning pagi yang lembut */
+            font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden; color: #5d4037;
+        }
+
+        .container { text-align: center; padding: 20px; z-index: 10; }
+
+        /* Animasi Matahari */
+        .sun {
+            font-size: 80px;
+            animation: bounce 3s infinite;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 { font-family: 'Pacifico', cursive; font-size: 2.5rem; color: #ff9800; margin: 20px 0; }
+        p { font-size: 16px; max-width: 300px; margin: 0 auto; line-height: 1.5; }
+
+        .btn-morning {
+            margin-top: 30px; padding: 12px 25px;
+            background: #ff9800; color: white; border: none;
+            border-radius: 50px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .hidden { display: none; }
+
+        /* Awan Dekorasi */
+        .cloud {
+            position: absolute; background: white; width: 100px; height: 40px;
+            border-radius: 50px; opacity: 0.8; z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud" style="top: 10%; left: -100px; animation: move 20s linear infinite;"></div>
+    <div class="cloud" style="top: 20%; right: -100px; animation: move 25s linear infinite reverse;"></div>
+
+    <div class="container" id="screen1">
+        <div class="sun" onclick="startMorning()">☀️</div>
+        <h1>Tok tok tok...</h1>
+        <p>Ada kiriman energi positif buat yang baru bangun!</p>
+        <button class="btn-morning" onclick="startMorning()">Terima Semangat</button>
+    </div>
+
+    <div class="container hidden" id="screen2">
+        <h1 id="title"></h1>
+        <p id="msg"></p>
+        <div id="final-msg" class="hidden" style="margin-top: 30px; font-weight: 600;">
+            Semoga harimu menyenangkan ya! ✨
+        </div>
+    </div>
+
+    <audio id="morningMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-buddy.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startMorning() {
+            document.getElementById('morningMusic').play();
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+
+            typeWriter("Selamat Pagi! ✨", "title", 100, () => {
+                typeWriter("Jangan lupa cuci muka, minum air putih, dan senyum dulu di depan cermin. Hari ini kamu bakal keren banget, jadi lakuin yang terbaik ya. I'm rooting for you! ☕", "msg", 50, () => {
+                    document.getElementById('final-msg').classList.remove('hidden');
+                });
+            });
+        }
+
+        function typeWriter(text, elementId, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            typing();
+        }
+    </script>
+
+    <style>
+        @keyframes move {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(120vw); }
+        }
+    </style>
+</body>
+</html>
